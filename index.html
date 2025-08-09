@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayer App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .submit-form {
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #28a745;
+            margin-left: 10px;
+        }
+
+        .prayer-request {
+            border-left: 4px solid #667eea;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9ff;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .prayer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .category-badge {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .prayer-count {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .prayer-text {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .prayer-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-pray {
+            background: #28a745;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-pray:hover {
+            background: #218838;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🙏 Prayer App</h1>
+            <p>A place where we can pray for one another</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalRequests">12</div>
+                <div class="stat-label">Total Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalPrayers">47</div>
+                <div class="stat-label">Prayers Offered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="answeredPrayers">8</div>
+                <div class="stat-label">Answered Prayers</div>
+            </div>
+        </div>
+
+        <div class="card submit-form">
+            <h2 class="section-title">Submit a Prayer Request</h2>
+            <form id="prayerForm">
+                <div class="form-group">
+                    <label for="name">Your Name (optional)</label>
+                    <input type="text" id="name" placeholder="Enter your name or stay anonymous">
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category">
+                        <option value="health">Health & Healing</option>
+                        <option value="family">Family & Relationships</option>
+                        <option value="work">Work & Career</option>
+                        <option value="spiritual">Spiritual Growth</option>
+                        <option value="guidance">Guidance & Direction</option>
+                        <option value="gratitude">Gratitude & Thanksgiving</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="request">Prayer Request</label>
+                    <textarea id="request" placeholder="Share what you'd like prayer for..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Submit Prayer Request</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">Current Prayer Requests</h2>
+            <div id="prayerList">
+                <div class="prayer-request">
+                    <div class="prayer-header">
+                        <span class="category-badge">Health</span>
+                        <span class="prayer-count">3 people praying</span>
+                    </div>
+                    <div class="prayer-text">
+                        Please pray for my grandmother who is recovering from surgery. She's been in the hospital for a week and we're hoping for a full recovery.
+                    </div>
+                    <div class="prayer-actions">
+                        <button class="btn-pray" onclick="prayFor(1)">🙏 Pray for this</button>
+                        <small style="color: #666;">Posted by Sarah - 2 days ago</small>
+                    </div>
+                </div>
+
+                <div class="prayer-request">
+                    <div class="prayer-header">
+                        <span class="category-badge">Work</span>
+                        <span class="prayer-count">7 people praying</span>
+                    </div>
+                    <div class="prayer-text">
+                        I have a job interview tomorrow for a position I really need. Please pray that it goes well and that I can provide for my family.
+                    </div>
+                    <div class="prayer-actions">
+                        <button class="btn-pray" onclick="prayFor(2)">🙏 Pray for this</button>
+                        <small style="color: #666;">Posted by Anonymous - 1 day ago</small>
+                    </div>
+                </div>
+
+                <div class="prayer-request">
+                    <div class="prayer-header">
+                        <span class="category-badge">Family</span>
+                        <span class="prayer-count">5 people praying</span>
+                    </div>
+                    <div class="prayer-text">
+                        My teenage son has been struggling with depression. Please pray for healing and that we can find the right support to help him through this difficult time.
+                    </div>
+                    <div class="prayer-actions">
+                        <button class="btn-pray" onclick="prayFor(3)">🙏 Pray for this</button>
+                        <small style="color: #666;">Posted by Michael - 3 days ago</small>
+                    </div>
+                </div>
+
+                <div class="prayer-request">
+                    <div class="prayer-header">
+                        <span class="category-badge">Gratitude</span>
+                        <span class="prayer-count">12 people celebrating</span>
+                    </div>
+                    <div class="prayer-text">
+                        UPDATE: Thank you all for praying! I got the job I was hoping for. God is good! Please join me in thanking Him for this blessing.
+                    </div>
+                    <div class="prayer-actions">
+                        <button class="btn-pray" onclick="celebrate(4)">🎉 Celebrate</button>
+                        <small style="color: #666;">Posted by Jennifer - 1 day ago</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let prayerRequests = [
+            { id: 1, prayers: 3 },
+            { id: 2, prayers: 7 },
+            { id: 3, prayers: 5 },
+            { id: 4, prayers: 12 }
+        ];
+
+        function prayFor(id) {
+            const request = prayerRequests.find(r => r.id === id);
+            if (request) {
+                request.prayers++;
+                updatePrayerCount(id, request.prayers);
+                updateStats();
+                
+                // Show confirmation
+                alert('Thank you for praying! Your prayer has been recorded.');
+            }
+        }
+
+        function celebrate(id) {
+            alert('Praise God! Thank you for celebrating this answered prayer!');
+        }
+
+        function updatePrayerCount(id, count) {
+            const elements = document.querySelectorAll('.prayer-count');
+            elements[id - 1].textContent = `${count} people praying`;
+        }
+
+        function updateStats() {
+            const totalPrayers = prayerRequests.reduce((sum, req) => sum + req.prayers, 0);
+            document.getElementById('totalPrayers').textContent = totalPrayers;
+        }
+
+        document.getElementById('prayerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value || 'Anonymous';
+            const category = document.getElementById('category').value;
+            const request = document.getElementById('request').value;
+            
+            if (request.trim()) {
+                // Add new prayer request to the top of the list
+                const prayerList = document.getElementById('prayerList');
+                const newRequest = document.createElement('div');
+                newRequest.className = 'prayer-request';
+                newRequest.innerHTML = `
+                    <div class="prayer-header">
+                        <span class="category-badge">${category.charAt(0).toUpperCase() + category.slice(1)}</span>
+                        <span class="prayer-count">0 people praying</span>
+                    </div>
+                    <div class="prayer-text">${request}</div>
+                    <div class="prayer-actions">
+                        <button class="btn-pray" onclick="prayFor(${prayerRequests.length + 1})">🙏 Pray for this</button>
+                        <small style="color: #666;">Posted by ${name} - just now</small>
+                    </div>
+                `;
+                
+                prayerList.insertBefore(newRequest, prayerList.firstChild);
+                
+                // Add to our data
+                prayerRequests.push({ id: prayerRequests.length + 1, prayers: 0 });
+                
+                // Update total requests count
+                const currentTotal = parseInt(document.getElementById('totalRequests').textContent);
+                document.getElementById('totalRequests').textContent = currentTotal + 1;
+                
+                // Clear form
+                document.getElementById('prayerForm').reset();
+                
+                alert('Your prayer request has been submitted. Thank you for sharing!');
+            }
+        });
+    </script>
+</body>
+</html>
